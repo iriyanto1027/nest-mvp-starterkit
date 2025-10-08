@@ -8,7 +8,7 @@ export class DatabaseConfig {
   @Value('DATABASE_PORT', { parse: parseInt })
   port: number;
 
-  @Value('DATABASE_USER')
+  @Value('DATABASE_USERNAME')
   username: string;
 
   // DATABASE_PASSWORD=postgres

@@ -19,4 +19,16 @@ export class AppConfig {
 
   @Value('CLIENT_URL')
   clientUrl: string;
+
+  isProduction(): boolean {
+    return this.nodeEnv === 'production';
+  }
+
+  isDevelopment(): boolean {
+    return this.nodeEnv === 'development';
+  }
+
+  isTest(): boolean {
+    return this.nodeEnv === 'test';
+  }
 }
