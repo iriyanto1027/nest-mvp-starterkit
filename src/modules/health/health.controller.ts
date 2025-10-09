@@ -1,6 +1,6 @@
+import { AppConfig } from '@config';
 import { Controller, Get } from '@nestjs/common';
 import { HealthCheck, HealthCheckService, HttpHealthIndicator } from '@nestjs/terminus';
-import { AppConfig } from 'src/config';
 
 @Controller('health')
 export class HealthController {

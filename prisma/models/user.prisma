@@ -1,5 +1,5 @@
 enum AuthProvider {
-  LOCAL
+  EMAIL
   PHONE
   GOOGLE
 }
@@ -34,11 +34,11 @@ model User {
 model Identity {
   id String @id @default(uuid())
 
-  provider   AuthProvider @default(LOCAL)
+  provider   AuthProvider @default(EMAIL)
   providerId String?      @map("provider_id")
 
-  email        String? @unique
-  phone        String? @unique
+  email        String?
+  phone        String?
   passwordHash String? @map("password_hash")
 
   metadata Json?
@@ -54,15 +54,17 @@ model Identity {
 
   @@index([userId])
   @@index([provider, providerId])
+  @@index([provider, email])
+  @@index([provider, phone])
   @@map("identities")
 }
 
 model Session {
   id String @id @default(uuid())
 
-  refreshToken String    @unique @map("refresh_token")
-  expiresAt    DateTime  @map("expires_at")
-  revokedAt    DateTime? @map("revoked_at")
+  refreshTokenHash String    @map("refresh_token")
+  expiresAt        DateTime  @map("expires_at")
+  revokedAt        DateTime? @map("revoked_at")
 
   userAgent String?
   ipAddress String? @map("ip_address")

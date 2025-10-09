@@ -16,27 +16,50 @@ export class ResponseTransformInterceptor<T> implements NestInterceptor<T, APIRe
       map((data: T) => {
         const statusCode = context.switchToHttp().getResponse<Response>().statusCode;
 
-        // If data has a 'message' property, extract it
-        if (
-          data &&
-          typeof data === 'object' &&
-          data !== null &&
-          'message' in data &&
-          typeof (data as Record<string, unknown>).message === 'string'
-        ) {
-          const { message, ...rest } = data as { message: string; [key: string]: unknown };
+        if (data && typeof data === 'object' && !Array.isArray(data)) {
+          if ('message' in data && 'data' in data) {
+            return {
+              statusCode,
+              message: (data as any).message,
+              data: (data as any).data,
+            };
+          } else if ('message' in data) {
+            const { message, ...rest } = data as any;
+            return {
+              statusCode,
+              message,
+              data: rest,
+            };
+          } else if ('data' in data) {
+            return {
+              statusCode,
+              message: undefined,
+              data: (data as any).data,
+            };
+          } else {
+            return {
+              statusCode,
+              message: undefined,
+              data,
+            };
+          }
+        } else if (Array.isArray(data)) {
           return {
             statusCode,
-            message,
-            data: rest,
+            message: undefined,
+            data,
+          };
+        } else if (data === null || data === undefined) {
+          return {
+            statusCode,
+            data: null,
+          };
+        } else {
+          return {
+            statusCode,
+            data,
           };
         }
-
-        // If there is no 'message' property, return the data as is
-        return {
-          statusCode,
-          data,
-        };
       }),
     );
   }

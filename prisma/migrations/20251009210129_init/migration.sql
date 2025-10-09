@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "AuthProvider" AS ENUM ('LOCAL', 'PHONE', 'GOOGLE');
+CREATE TYPE "AuthProvider" AS ENUM ('EMAIL', 'PHONE', 'GOOGLE');
 
 -- CreateEnum
 CREATE TYPE "TokenType" AS ENUM ('VERIFY_EMAIL', 'RESET_PASSWORD');
@@ -22,7 +22,7 @@ CREATE TABLE "users" (
 -- CreateTable
 CREATE TABLE "identities" (
     "id" TEXT NOT NULL,
-    "provider" "AuthProvider" NOT NULL DEFAULT 'LOCAL',
+    "provider" "AuthProvider" NOT NULL DEFAULT 'EMAIL',
     "provider_id" TEXT,
     "email" TEXT,
     "phone" TEXT,
@@ -75,19 +75,16 @@ CREATE UNIQUE INDEX "users_primary_phone_key" ON "users"("primary_phone");
 CREATE INDEX "idx_users_created_at" ON "users"("created_at");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "identities_email_key" ON "identities"("email");
-
--- CreateIndex
-CREATE UNIQUE INDEX "identities_phone_key" ON "identities"("phone");
-
--- CreateIndex
 CREATE INDEX "identities_user_id_idx" ON "identities"("user_id");
 
 -- CreateIndex
 CREATE INDEX "identities_provider_provider_id_idx" ON "identities"("provider", "provider_id");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "sessions_refresh_token_key" ON "sessions"("refresh_token");
+CREATE INDEX "identities_provider_email_idx" ON "identities"("provider", "email");
+
+-- CreateIndex
+CREATE INDEX "identities_provider_phone_idx" ON "identities"("provider", "phone");
 
 -- CreateIndex
 CREATE INDEX "sessions_user_id_idx" ON "sessions"("user_id");
