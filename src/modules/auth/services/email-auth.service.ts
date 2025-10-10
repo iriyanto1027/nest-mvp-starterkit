@@ -4,6 +4,7 @@ import { RegisterDto } from '../dto/email/register.dto';
 import { PrismaService } from '@lib/prisma/prisma.service';
 import { AuthProvider } from 'generated/prisma';
 import { argon2Util } from '@common';
+import { LoginDto } from '../dto/email/login.dto';
 
 @Injectable()
 export class EmailAuthService {
@@ -47,6 +48,36 @@ export class EmailAuthService {
 
     return {
       message: 'User registered successfully. Please verify your email.',
+      data: {
+        accessToken,
+        refreshToken,
+      },
+    };
+  }
+
+  async login(loginDto: LoginDto) {
+    const identity = await this.prisma.identity.findFirst({
+      where: {
+        provider: AuthProvider.EMAIL,
+        email: loginDto.email,
+      },
+      select: {
+        id: true,
+        userId: true,
+        passwordHash: true,
+        user: true,
+      },
+    });
+    if (!identity || !identity.passwordHash)
+      throw new BadRequestException('Invalid email or password');
+
+    const passwordValid = await argon2Util.verify(identity.passwordHash, loginDto.password);
+    if (!passwordValid) throw new BadRequestException('Invalid email or password');
+
+    const { accessToken, refreshToken } = await this.authService.generateTokens(identity.user);
+
+    return {
+      message: 'Login successful',
       data: {
         accessToken,
         refreshToken,

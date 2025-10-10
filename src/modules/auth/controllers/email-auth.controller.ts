@@ -2,6 +2,7 @@ import { Body, Controller, Post, UseGuards } from '@nestjs/common';
 import { EmailAuthService } from '../services/email-auth.service';
 import { RegisterDto } from '../dto/email/register.dto';
 import { JwtAuthGuard } from '@core/guards';
+import { LoginDto } from '../dto/email/login.dto';
 
 @Controller('auth/email')
 export class EmailAuthController {
@@ -13,10 +14,8 @@ export class EmailAuthController {
   }
 
   @Post('login')
-  async login() {
-    return {
-      message: 'Email login endpoint',
-    };
+  async login(@Body() loginDto: LoginDto) {
+    return this.emailAuthService.login(loginDto);
   }
 
   @Post('verify')
