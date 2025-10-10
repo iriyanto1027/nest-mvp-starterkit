@@ -9,12 +9,14 @@ import { CoreModule } from './core/core.module';
 
 @Module({
   imports: [
+    // Core Modules
+    CoreModule,
+
     // Lib Modules
     ConfigifyModule.forRootAsync(),
     PinoModule,
     HealthModule,
     PrismaModule,
-    CoreModule,
 
     // Application Modules
     UserModule,

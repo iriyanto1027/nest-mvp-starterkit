@@ -1,98 +1,315 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🚀 NestJS MVP Starter Kit
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+<div align="center">
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/postgresql-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
 
-## Description
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
+[![PNPM](https://img.shields.io/badge/pnpm-%3E%3D8.0.0-orange)](https://pnpm.io/)
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+**Modular NestJS Starter for MVP & Scalable Products**
 
-## Project setup
+_Build production-ready APIs faster with authentication, database integration, and best practices out of the box._
 
-```bash
-$ pnpm install
+</div>
+
+## ✨ Features
+
+- 🔐 **Multi-provider Authentication** - Email/Password & Google OAuth
+- 🗃️ **Database Ready** - PostgreSQL with Prisma ORM
+- 🏗️ **Modular Architecture** - Clean, scalable code organization
+- 🔒 **Security First** - Helmet, Rate limiting, Input validation
+- 📊 **Logging & Monitoring** - Structured logging with Pino
+- 🧪 **Testing Setup** - Unit & E2E tests with Jest
+- 📝 **API Documentation** - Auto-generated Swagger docs
+- ⚡ **Performance** - Compression, caching strategies
+- 🛠️ **Developer Experience** - Hot reload, linting, formatting
+- 🐳 **Production Ready** - Docker support, health checks
+
+## 🏗️ Project Structure
+
+```
+src/
+├── common/           # Shared utilities, decorators, helpers
+├── config/           # Configuration modules
+├── core/             # Core guards, interceptors
+├── lib/              # External library integrations
+└── modules/          # Feature modules
+    ├── auth/         # Authentication (Email, Google OAuth)
+    ├── user/         # User management
+    └── health/       # Health checks
 ```
 
-## Compile and run the project
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js >= 18.0.0
+- pnpm >= 8.0.0
+- PostgreSQL database
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/iriyanto1027/nest-mvp-starterkit.git
+   cd nest-mvp-starterkit
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   pnpm install
+   ```
+
+3. **Setup environment**
+
+   ```bash
+   cp .env.example .env
+   # Edit .env with your database credentials
+   ```
+
+4. **Setup database**
+
+   ```bash
+   pnpm db:migrate
+   pnpm db:seed
+   ```
+
+5. **Start development server**
+   ```bash
+   pnpm start:dev
+   ```
+
+Your API will be available at `http://localhost:3000` 🎉
+
+## 📋 Available Scripts
+
+### Development
 
 ```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+pnpm start:dev        # Start with hot reload
+pnpm start:debug      # Start with debug mode
+pnpm build            # Build for production
+pnpm start:prod       # Start production server
 ```
 
-## Run tests
+### Code Quality
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+pnpm lint             # Run ESLint with auto-fix
+pnpm lint:check       # Check linting without fixing
+pnpm format           # Format code with Prettier
+pnpm format:check     # Check formatting
+pnpm type-check       # TypeScript type checking
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Testing
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+pnpm test             # Run unit tests
+pnpm test:watch       # Run tests in watch mode
+pnpm test:cov         # Run tests with coverage
+pnpm test:e2e         # Run e2e tests
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Database
 
-## Resources
+```bash
+pnpm db:generate      # Generate Prisma client
+pnpm db:migrate       # Run migrations
+pnpm db:push          # Push schema to database
+pnpm db:studio        # Open Prisma Studio
+pnpm db:seed          # Seed database
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+## 🔐 Authentication
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Email & Password Authentication
 
-## Support
+```bash
+POST /auth/email/register
+POST /auth/email/login
+POST /auth/refresh
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### Google OAuth
 
-## Stay in touch
+```bash
+GET /auth/google
+GET /auth/google/callback
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Protected Routes
 
-## License
+```typescript
+@UseGuards(JwtAuthGuard)
+@Get('profile')
+getProfile(@Request() req) {
+  return req.user;
+}
+```
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 📊 API Documentation
+
+Once the server is running, visit:
+
+- **Swagger UI**: `http://localhost:3000/api/docs`
+- **JSON Schema**: `http://localhost:3000/api/docs-json`
+
+## 🗃️ Database
+
+### Prisma Integration
+
+- **Schema**: `prisma/schema.prisma`
+- **Migrations**: `prisma/migrations/`
+- **Seeders**: `prisma/seeders/`
+
+### Database Commands
+
+```bash
+# Generate Prisma client after schema changes
+pnpm db:generate
+
+# Create and apply migrations
+pnpm db:migrate
+
+# Reset database (development only)
+pnpm db:reset
+
+# Open Prisma Studio
+pnpm db:studio
+```
+
+## 🧪 Testing
+
+### Unit Tests
+
+```bash
+# Run all unit tests
+pnpm test
+
+# Run specific test file
+pnpm test user.service.spec.ts
+
+# Run with coverage
+pnpm test:cov
+```
+
+### E2E Tests
+
+```bash
+# Run e2e tests
+pnpm test:e2e
+
+# Run specific e2e test
+pnpm test:e2e --testNamePattern="Auth"
+```
+
+## 🐳 Docker Support
+
+```bash
+# Build Docker image
+docker build -t nest-mvp-starterkit .
+
+# Run with docker-compose
+docker-compose up -d
+```
+
+## ⚙️ Configuration
+
+Configuration is managed through environment variables and the `@itgorillaz/configify` package.
+
+### Environment Variables
+
+```bash
+# Database
+DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
+
+# JWT
+JWT_SECRET="your-secret-key"
+JWT_REFRESH_SECRET="your-refresh-secret"
+
+# Google OAuth
+GOOGLE_CLIENT_ID="your-google-client-id"
+GOOGLE_CLIENT_SECRET="your-google-client-secret"
+```
+
+## 🛡️ Security Features
+
+- **Helmet**: Security headers
+- **CORS**: Cross-origin request handling
+- **Rate Limiting**: API rate limiting
+- **Input Validation**: Request validation with class-validator
+- **Password Hashing**: Argon2 for secure password storage
+- **JWT**: Secure authentication tokens
+
+## 📈 Performance Optimizations
+
+- **Compression**: Response compression
+- **Caching**: Redis caching strategies
+- **Database**: Optimized Prisma queries
+- **Logging**: Structured logging with Pnpm
+
+## 🔧 Customization
+
+### Adding New Modules
+
+```bash
+# Generate new module
+nest g module features/my-feature
+nest g controller features/my-feature
+nest g service features/my-feature
+```
+
+### Database Schema Changes
+
+1. Update `prisma/schema.prisma`
+2. Generate migration: `pnpm db:migrate`
+3. Generate client: `pnpm db:generate`
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Development Guidelines
+
+- Follow the existing code style
+- Add tests for new features
+- Update documentation as needed
+- Ensure all tests pass
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [NestJS](https://nestjs.com/) - Progressive Node.js framework
+- [Prisma](https://prisma.io/) - Next-generation ORM
+- [Pino](https://getpino.io/) - Super fast logger
+
+## 📞 Support
+
+- 📧 Email: iriyanto1027@gmail.com
+- 🐛 Issues: [GitHub Issues](https://github.com/iriyanto1027/nest-mvp-starterkit/issues)
+- 💬 Discussions: [GitHub Discussions](https://github.com/iriyanto1027/nest-mvp-starterkit/discussions)
+
+---
+
+<div align="center">
+
+**Made with ❤️ for the NestJS community**
+
+_Star ⭐ this repo if it helped you build something awesome!_
+
+</div>
